@@ -1,0 +1,63 @@
+project:
+  name: "FinShieldNetwork"
+  version: "1.0.0"
+  environment: "production"
+
+data:
+  raw_path: "data/raw"
+  processed_path: "data/processed"
+  feature_store_path: "data/feature_store"
+  train_split: 0.7
+  val_split: 0.15
+  test_split: 0.15
+  random_seed: 42
+
+models:
+  save_path: "models"
+  best_model_name: "best_model.pkl"
+  logistic_regression:
+    C: 1.0
+    max_iter: 1000
+    solver: "lbfgs"
+  random_forest:
+    n_estimators: 100
+    max_depth: 12
+    min_samples_split: 5
+  xgboost:
+    n_estimators: 150
+    max_depth: 6
+    learning_rate: 0.05
+    subsample: 0.8
+    colsample_bytree: 0.8
+  lightgbm:
+    n_estimators: 150
+    max_depth: 6
+    learning_rate: 0.05
+    subsample: 0.8
+
+risk_scoring:
+  low_threshold: 30
+  medium_threshold: 70
+  high_threshold: 100
+
+behavioral_analysis:
+  spending_multiplier: 5.0  # Alert when X times average spending
+  min_historical_transactions: 3
+
+geolocation:
+  max_travel_speed_kph: 900.0  # Max realistic flight speed
+
+device_fingerprinting:
+  trust_base: 100
+  unrecognized_device_penalty: 40
+  unrecognized_browser_penalty: 20
+  unrecognized_ip_penalty: 30
+
+gnn:
+  embedding_dim: 64
+  epochs: 50
+  learning_rate: 0.01
+
+logging:
+  level: "INFO"
+  log_file: "logs/finshield.log"

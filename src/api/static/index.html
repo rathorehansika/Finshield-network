@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinShield Network - Futuristic AI Fraud Intelligence</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="glow-bg"></div>
+    <div class="hud-scanlines"></div>
+
+    <div class="bento-container">
+        <!-- HEADER MODULE -->
+        <header class="bento-panel header-panel bio-glass-panel">
+            <div class="fluid-plasma"></div>
+            <div class="panel-inner header-inner">
+                <div class="brand">
+                    <div class="logo-box">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="#bce211"/>
+                            <path d="M2 17L12 22L22 17M2 12L12 17L22 12" stroke="#13d4c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1>FINSHIELD NETWORK</h1>
+                        <span class="hud-label" style="font-size: 0.72rem; letter-spacing: 1px; color: rgba(255,255,255,0.6); display: block; margin-top: 0.15rem;">AI-Powered Fraud Detection Platform</span>
+                    </div>
+                </div>
+                <div class="hud-status" style="display: flex; flex-direction: column; align-items: flex-end; gap: 0.3rem;">
+                    <div>
+                        <span class="hud-label" style="color: rgba(255,255,255,0.6); margin-right: 0.25rem;">System Status:</span>
+                        <span class="status-tag" style="color: #bce211; border-color: rgba(188, 226, 17, 0.3); padding: 0.15rem 0.4rem; font-size: 0.6rem; font-weight: bold;">● Operational</span>
+                    </div>
+                    <div style="font-size: 0.7rem; font-family: monospace; color: var(--color-cyan);">
+                        Model Status: <span style="font-weight: bold; color: #fff;">GraphSentinel AI v1.0</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- TELEMETRY STATS BENTO -->
+        <section class="bento-panel stats-panel bio-glass-panel">
+            <div class="fluid-plasma"></div>
+            <div class="panel-inner stats-grid">
+                <!-- Stat 1 -->
+                <div class="stat-box" data-tooltip="Total number of transaction scan requests processed globally by GraphSentinel.">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span class="hud-label">TOTAL SCANS</span>
+                        <span class="stat-trend text-lime-glow" style="font-size: 0.65rem; font-weight: bold;">+12.4%</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 0.5rem; margin-top: 0.25rem;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-cyan)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                        <h3 id="stat-total" class="text-cyan-glow">12,458</h3>
+                    </div>
+                </div>
+                <!-- Stat 2 -->
+                <div class="stat-box" data-tooltip="Verified high-risk transactions intercepted and blocked by the model.">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span class="hud-label">FRAUD BLOCKED</span>
+                        <span class="stat-trend text-danger-glow" style="font-size: 0.65rem; font-weight: bold;">-3.1%</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 0.5rem; margin-top: 0.25rem;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff3366" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                        <h3 id="stat-blocked" class="text-danger-glow">234</h3>
+                    </div>
+                </div>
+                <!-- Stat 3 -->
+                <div class="stat-box" data-tooltip="Proportion of total scans classified as fraud by GraphSentinel AI.">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span class="hud-label">FRAUD RATE</span>
+                        <span class="stat-trend text-lime-glow" style="font-size: 0.65rem; font-weight: bold;">+0.05%</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 0.5rem; margin-top: 0.25rem;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#bce211" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                        <h3 id="stat-rate" class="text-lime-glow">1.88%</h3>
+                    </div>
+                </div>
+                <!-- Stat 4 -->
+                <div class="stat-box" data-tooltip="Aggregated dollar amount saved by auto-intercepting high-risk threats.">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span class="hud-label">LOSS PREVENTED</span>
+                        <span class="stat-trend text-lime-glow" style="font-size: 0.65rem; font-weight: bold;">+$45k</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 0.5rem; margin-top: 0.25rem;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#bce211" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                        <h3 id="stat-loss" class="text-lime-glow">$385,670</h3>
+                    </div>
+                </div>
+                <!-- Stat 5 -->
+                <div class="stat-box" data-tooltip="Average API latency, including preprocessing, feature engineering, and GNN message-passing.">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span class="hud-label">AVG LATENCY</span>
+                        <span class="stat-trend text-cyan-glow" style="font-size: 0.65rem; font-weight: bold;">-0.02s</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 0.5rem; margin-top: 0.25rem;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-cyan)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                        <h3 id="stat-latency" class="text-cyan-glow">0.42 sec</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TRANSACTIONSCANNER FORM BENTO (Transaction Analysis) -->
+        <section class="bento-panel form-panel bio-glass-panel" style="grid-row: span 3;">
+            <div class="fluid-plasma"></div>
+            <div class="panel-inner">
+                <span class="status-tag" data-tooltip="Form panel for inputting transaction parameters for risk evaluation.">Inference Console</span>
+                <h2 class="panel-title">Transaction Analysis</h2>
+                <p class="muted-text" style="font-size: 0.72rem; margin-top: -0.85rem; margin-bottom: 1rem;">Enter transaction details to receive fraud prediction.</p>
+                
+                <div style="margin-bottom: 1rem;">
+                    <span class="hud-label" style="margin-bottom: 0.4rem; display: block; font-weight: 700;">LOAD SAMPLE CASES</span>
+                    <div class="preset-buttons-container" style="display: flex; gap: 0.4rem;">
+                        <button type="button" class="preset-btn normal-btn" data-profile="typical" style="flex: 1; padding: 0.55rem 0.25rem; font-size: 0.7rem; border-radius: 8px; font-weight: bold; background: rgba(188, 226, 17, 0.05); border: 1px solid rgba(188, 226, 17, 0.25); color: #bce211; cursor: pointer; transition: all 0.3s ease;">✓ Normal</button>
+                        <button type="button" class="preset-btn suspicious-btn" data-profile="travel" style="flex: 1; padding: 0.55rem 0.25rem; font-size: 0.7rem; border-radius: 8px; font-weight: bold; background: rgba(247, 107, 28, 0.05); border: 1px solid rgba(247, 107, 28, 0.25); color: #f76b1c; cursor: pointer; transition: all 0.3s ease;">⚠ Suspicious</button>
+                        <button type="button" class="preset-btn risk-btn" data-profile="risk" style="flex: 1; padding: 0.55rem 0.25rem; font-size: 0.7rem; border-radius: 8px; font-weight: bold; background: rgba(255, 51, 102, 0.05); border: 1px solid rgba(255, 51, 102, 0.25); color: #ff3366; cursor: pointer; transition: all 0.3s ease;">🚨 High Risk</button>
+                    </div>
+                </div>
+
+                <form id="scan-form" class="cyber-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label data-tooltip="Unique alpha-numeric transaction identification key.">TRANSACTION ID</label>
+                            <input type="text" id="in-txn-id" placeholder="e.g. TXN_10293">
+                        </div>
+                        <div class="form-group">
+                            <label data-tooltip="Integer account sequence identifier of the user (strips prefix).">USER ID</label>
+                            <input type="text" id="in-user-id" placeholder="e.g. U1054" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label data-tooltip="Integer sequence identifier of the target merchant terminal.">MERCHANT ID</label>
+                            <input type="text" id="in-merchant-id" placeholder="e.g. M5007" required>
+                        </div>
+                        <div class="form-group">
+                            <label data-tooltip="Decimal face value amount of the transaction.">AMOUNT</label>
+                            <input type="number" step="0.01" id="in-amount" placeholder="e.g. 709.00" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label data-tooltip="Billing denomination currency selected by the client.">CURRENCY</label>
+                            <select id="in-currency">
+                                <option value="USD">USD ($)</option>
+                                <option value="EUR">EUR (€)</option>
+                                <option value="GBP">GBP (£)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label data-tooltip="Sovereign city where terminal verification occurred.">CITY</label>
+                            <select id="in-city">
+                                <option value="Delhi">Delhi</option>
+                                <option value="London">London</option>
+                                <option value="New York">New York</option>
+                                <option value="Tokyo">Tokyo</option>
+                                <option value="Paris">Paris</option>
+                                <option value="Sydney">Sydney</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label data-tooltip="Billing jurisdiction country representing location.">COUNTRY</label>
+                            <input type="text" id="in-country" placeholder="e.g. United Kingdom">
+                        </div>
+                        <div class="form-group">
+                            <label data-tooltip="Client hardware fingerprint hash code.">DEVICE ID</label>
+                            <input type="text" id="in-device" placeholder="e.g. DEV_602" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label data-tooltip="Form-factor class of physical client device.">DEVICE TYPE</label>
+                            <select id="in-device-type">
+                                <option value="Desktop">Desktop</option>
+                                <option value="Mobile">Mobile</option>
+                                <option value="Tablet">Tablet</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label data-tooltip="User browser client software stamp.">BROWSER</label>
+                            <input type="text" id="in-browser" placeholder="e.g. Chrome">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label data-tooltip="ISO-8601 clock stamp when transaction initialized.">TIMESTAMP</label>
+                            <input type="text" id="in-timestamp" placeholder="e.g. 2026-06-05T14:30:00">
+                        </div>
+                        <div class="form-group">
+                            <label data-tooltip="Classification type of processing transfer (purchase, transfer, etc.).">TRANSACTION TYPE</label>
+                            <select id="in-txn-type">
+                                <option value="purchase">Purchase</option>
+                                <option value="transfer">Transfer</option>
+                                <option value="cashout">Cash Out</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-actions" style="margin-top: 0.35rem;">
+                        <button type="button" id="btn-rand" class="cyber-btn secondary" data-tooltip="Randomize input fields using standard parameter distribution guidelines.">RANDOMIZE</button>
+                        <button type="submit" id="btn-submit" class="cyber-btn magnetic-btn" data-tooltip="Analyze transaction data and run neural threat models.">
+                            <span class="btn-glow-layer"></span>
+                            <span class="btn-text">ANALYZE TRANSACTION</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- CENTERPIECE: PREDICTION RESULT PANEL -->
+        <section class="bento-panel wave-panel bio-glass-panel">
+            <div class="fluid-plasma"></div>
+            <div class="panel-inner wave-inner" style="height: 100%; min-height: 380px;">
+                <canvas id="wave-canvas" style="position: absolute; top:0; left:0; width:100%; height:100%; z-index:1; pointer-events:none;"></canvas>
+                <div class="prediction-content" style="position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; padding: 1.75rem 1.75rem 0 1.75rem;">
+                        <div>
+                            <span class="status-tag" data-tooltip="Final model verdict decision computed by GraphSentinel Ensemble models.">Prediction Result</span>
+                            <h2 style="font-size: 1.4rem; font-weight: 800; margin-top: 0.35rem; background: var(--lime-cyan-grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Model Decision Verdict</h2>
+                        </div>
+                        <div style="font-size: 0.72rem; font-family: monospace; color: var(--color-cyan);">
+                            Ensemble Confidence: <span id="pred-confidence">--</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Idle State -->
+                    <div id="pred-placeholder" class="diag-placeholder" style="display: flex; flex-direction: column; align-items: center; justify-content: center; flex-grow: 1; text-align: center; gap: 0.8rem; padding: 2rem 0;">
+                        <div class="glowing-orb"></div>
+                        <h3 style="font-family: monospace; font-size: 1.1rem; letter-spacing: 1px;">SYSTEM READY</h3>
+                        <p style="font-size: 0.8rem; color: rgba(255, 255, 255, 0.6); max-width: 320px;">Awaiting transaction submission to run ensemble models and graph networks.</p>
+                    </div>
+                    
+                    <!-- Result State -->
+                    <div id="pred-results" class="pred-results hidden" style="display: flex; align-items: center; justify-content: space-around; flex-grow: 1; padding: 1.5rem 2rem; width: 100%;">
+                        <!-- Radial Gauge -->
+                        <div class="risk-gauge-container" style="width: 145px; height: 145px; position: relative;">
+                            <svg viewBox="0 0 100 100" class="risk-arc-svg" style="width: 100%; height: 100%; transform: rotate(-90deg);">
+                                <circle cx="50" cy="50" r="40" class="arc-bg" style="fill: none; stroke: rgba(255, 255, 255, 0.03); stroke-width: 8px;"></circle>
+                                <circle cx="50" cy="50" r="40" class="arc-fill" id="arc-fill" style="fill: none; stroke: var(--color-cyan); stroke-width: 8px; stroke-linecap: round; stroke-dasharray: 251.2; stroke-dashoffset: 251.2; transition: stroke-dashoffset 0.8s ease-in-out, stroke 0.4s ease;"></circle>
+                            </svg>
+                            <div class="risk-gauge-value" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center;">
+                                <span id="score-text" style="font-size: 2.1rem; font-weight: 900; line-height: 1; color: var(--color-cyan);">0%</span>
+                                <small style="font-size: 0.55rem; color: rgba(255, 255, 255, 0.4); letter-spacing: 0.8px; margin-top: 0.15rem; font-family: monospace;">PROBABILITY</small>
+                            </div>
+                        </div>
+                        
+                        <!-- Verdict Metadata Block -->
+                        <div class="verdict-info-block" style="display: flex; flex-direction: column; gap: 0.75rem; min-width: 240px;">
+                            <div style="display: flex; align-items: center; gap: 1rem;">
+                                <span style="font-size: 0.72rem; font-family: monospace; color: rgba(255, 255, 255, 0.5);">RISK SCORE:</span>
+                                <span id="risk-score-display" style="font-size: 1.1rem; font-weight: 800; font-family: monospace;">0 / 100</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 1rem;">
+                                <span style="font-size: 0.72rem; font-family: monospace; color: rgba(255, 255, 255, 0.5);">RISK LEVEL:</span>
+                                <span id="risk-level-badge" class="risk-label-badge low" style="font-size: 0.72rem; font-weight: 900; padding: 0.2rem 0.65rem; border-radius: 4px; border: 1px solid rgba(19, 212, 199, 0.3); background: rgba(19, 212, 199, 0.1); font-family: monospace;">LOW</span>
+                            </div>
+                            <div style="display: flex; flex-direction: column; gap: 0.2rem; background: rgba(255,255,255,0.02); padding: 0.65rem 0.95rem; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05); box-shadow: inset 0 1px 0 rgba(255,255,255,0.02);">
+                                <span style="font-size: 0.62rem; font-family: monospace; color: rgba(255, 255, 255, 0.4); letter-spacing: 0.5px;">RECOMMENDED ACTION:</span>
+                                <span id="recommended-action-display" style="font-size: 0.95rem; font-weight: 800; letter-spacing: 0.5px; color: var(--color-cyan);">APPROVE TRANSACTION</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WHY THIS TRANSACTION IS RISKY -->
+        <section class="bento-panel diagnosis-panel bio-glass-panel">
+            <div class="fluid-plasma"></div>
+            <div class="panel-inner">
+                <span class="status-tag" data-tooltip="Identified threat metrics and anomalous signatures contributing to the risk score.">Top Risk Factors</span>
+                <h3 class="panel-subtitle" style="margin-top: 0.5rem; margin-bottom: 1rem;">Why This Transaction is Risky</h3>
+                <div id="risk-factors-placeholder" class="muted-text" style="font-size: 0.8rem;">
+                    Awaiting scan to compile threat risk attributions...
+                </div>
+                <ul id="risk-factors-list" class="risk-factors-list hidden" style="list-style: none; display: flex; flex-direction: column; gap: 0.65rem; font-size: 0.78rem; line-height: 1.35;">
+                    <!-- Filled dynamically -->
+                </ul>
+            </div>
+        </section>
+
+        <!-- EXPLAINABLE AI BENTO (SHAP) -->
+        <section class="bento-panel xai-panel bio-glass-panel">
+            <div class="fluid-plasma"></div>
+            <div class="panel-inner">
+                <span class="status-tag" data-tooltip="SHAP values show how much each transaction feature contributed to the AI's final decision.">SHAP Explanation</span>
+                <h3 class="panel-subtitle" style="margin-top: 0.5rem; margin-bottom: 1rem;">Feature Impact Graph</h3>
+                <div id="shap-bars" class="shap-bars-container" style="display: flex; flex-direction: column; gap: 0.75rem;">
+                    <div style="color: rgba(255,255,255,0.4); font-size: 0.8rem; text-align: center;">Awaiting scan execution to compute live feature attributions...</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- USER BEHAVIOR SNAPSHOT BENTO -->
+        <section class="bento-panel behavior-panel bio-glass-panel">
+            <div class="fluid-plasma"></div>
+            <div class="panel-inner">
+                <span class="status-tag" data-tooltip="Comparison of this transaction against user's historical baseline behavior pattern.">User Behavior Snapshot</span>
+                <h3 class="panel-subtitle" style="margin-top: 0.5rem; margin-bottom: 0.75rem;">Behavior Profile</h3>
+                
+                <div class="behavior-details-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; font-size: 0.75rem;">
+                    <div style="background: rgba(255,255,255,0.02); padding: 0.45rem 0.6rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.04);">
+                        <span style="color: rgba(255,255,255,0.4); display: block; font-size: 0.58rem; font-family: monospace;">AVG SPEND:</span>
+                        <strong id="beh-avg-spend" style="color: #fff;">$150.00</strong>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.02); padding: 0.45rem 0.6rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.04);">
+                        <span style="color: rgba(255,255,255,0.4); display: block; font-size: 0.58rem; font-family: monospace;">KNOWN DEVICES:</span>
+                        <strong id="beh-known-devices" style="color: #fff;">2</strong>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.02); padding: 0.45rem 0.6rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.04);">
+                        <span style="color: rgba(255,255,255,0.4); display: block; font-size: 0.58rem; font-family: monospace;">TYPICAL CITIES:</span>
+                        <strong id="beh-typical-cities" style="color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block;">London, Delhi</strong>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.02); padding: 0.45rem 0.6rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.04);">
+                        <span style="color: rgba(255,255,255,0.4); display: block; font-size: 0.58rem; font-family: monospace;">TYPICAL HOURS:</span>
+                        <strong id="beh-typical-hours" style="color: #fff;">08:00 AM - 10:00 PM</strong>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.02); padding: 0.45rem 0.6rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.04);">
+                        <span style="color: rgba(255,255,255,0.4); display: block; font-size: 0.58rem; font-family: monospace;">LAST 30 TRANS:</span>
+                        <strong id="beh-last-30" style="color: #fff;">18</strong>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.02); padding: 0.45rem 0.6rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.04);">
+                        <span style="color: rgba(255,255,255,0.4); display: block; font-size: 0.58rem; font-family: monospace;">FRAUD HISTORY:</span>
+                        <strong id="beh-fraud-history" style="color: var(--color-lime);">CLEAN</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- GRAPH NETWORK PANEL (Fraud Network Analysis) -->
+        <section class="bento-panel network-panel bio-glass-panel">
+            <div class="fluid-plasma"></div>
+            <div class="panel-inner network-inner" style="display: flex; flex-direction: column; height: 100%; min-height: 380px;">
+                <div class="network-header" style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem;">
+                    <div>
+                        <span class="status-tag" data-tooltip="GNN maps user, merchant, device, and IP relations to trace structured cluster collusion patterns.">Graph Sentinel Engine</span>
+                        <h3 class="panel-subtitle" style="margin-top: 0.25rem;">Fraud Network Analysis</h3>
+                    </div>
+                    <div class="legend-box" style="display: flex; gap: 0.6rem; font-size: 0.65rem; font-family: monospace; align-items: center; background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.05); padding: 0.25rem 0.5rem; border-radius: 6px;">
+                        <span style="color: #bce211;">● User</span>
+                        <span style="color: #13d4c7;">● Merchant</span>
+                        <span style="color: #ff3366; font-weight: bold;">● Flagged Node</span>
+                    </div>
+                </div>
+                
+                <div style="display: flex; gap: 0.75rem; flex-grow: 1;">
+                    <div style="flex: 2.2; position: relative;">
+                        <canvas id="net-canvas" style="width: 100%; height: 100%; display: block; border-radius: 12px; border: 1px solid rgba(255,255,255,0.03); background: rgba(0,0,0,0.2);"></canvas>
+                        <button class="cyber-btn small-btn" id="btn-inject-node" style="position: absolute; bottom: 0.5rem; right: 0.5rem; padding: 0.25rem 0.5rem; font-size: 0.65rem;">INJECT NODE</button>
+                    </div>
+                    
+                    <div class="network-details" style="flex: 1; display: flex; flex-direction: column; justify-content: space-between; background: rgba(255,255,255,0.015); border: 1px solid rgba(255,255,255,0.04); padding: 0.75rem; border-radius: 12px; font-size: 0.75rem; min-width: 160px;">
+                        <div style="display: flex; flex-direction: column; gap: 0.4rem;">
+                            <span style="font-family: monospace; font-size: 0.62rem; color: rgba(255,255,255,0.4); letter-spacing: 0.5px;">GNN NEIGHBORHOOD:</span>
+                            <div id="gnn-nodes-list" style="display: flex; flex-direction: column; gap: 0.25rem; font-family: monospace; font-size: 0.68rem;">
+                                <div>User Node: <span id="gnn-usr-val" style="color: #fff;">USR_1002</span></div>
+                                <div>Merch Node: <span id="gnn-mer-val" style="color: #fff;">MER_5003</span></div>
+                                <div>Dev Node: <span id="gnn-dev-val" style="color: #fff;">DEV_102</span></div>
+                                <div>Total Graph Nodes: <span id="gnn-nodes-val" style="color: #fff;">--</span></div>
+                            </div>
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 0.25rem; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 0.5rem; margin-top: 0.5rem;">
+                            <div style="font-family: monospace; font-size: 0.62rem; color: rgba(255,255,255,0.4);">COLLUSION SCAN:</div>
+                            <div id="gnn-collusion-status" style="font-weight: bold; color: var(--color-lime); font-size: 0.72rem; font-family: monospace;">CLEAN CLUSTER</div>
+                            <div id="gnn-collusion-desc" style="font-size: 0.62rem; color: rgba(255,255,255,0.5); line-height: 1.25;">No suspicious merchant sharing patterns found.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+
+
+        <!-- MODEL PERFORMANCE PANEL BENTO -->
+        <section class="bento-panel model-panel bio-glass-panel">
+            <div class="fluid-plasma"></div>
+            <div class="panel-inner" style="display: flex; flex-direction: column; height: 100%; min-height: 380px;">
+                <span class="status-tag" data-tooltip="Evaluation metrics of the trained GraphSentinel AI ensemble model evaluated against the test set partition.">Model Diagnostics</span>
+                <h3 class="panel-subtitle" style="margin-top: 0.5rem; margin-bottom: 0.75rem;">Model Performance</h3>
+                
+                <div class="metrics-scores-grid" style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.35rem; font-size: 0.65rem; text-align: center; margin-bottom: 0.75rem;">
+                    <div style="background: rgba(255,255,255,0.02); padding: 0.35rem 0.2rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.04);">
+                        <span style="color: rgba(255,255,255,0.4); display: block; font-size: 0.52rem; font-family: monospace;">ACC</span>
+                        <strong style="color: var(--color-lime);">98.6%</strong>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.02); padding: 0.35rem 0.2rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.04);">
+                        <span style="color: rgba(255,255,255,0.4); display: block; font-size: 0.52rem; font-family: monospace;">PREC</span>
+                        <strong style="color: var(--color-lime);">97.2%</strong>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.02); padding: 0.35rem 0.2rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.04);">
+                        <span style="color: rgba(255,255,255,0.4); display: block; font-size: 0.52rem; font-family: monospace;">REC</span>
+                        <strong style="color: var(--color-lime);">96.5%</strong>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.02); padding: 0.35rem 0.2rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.04);">
+                        <span style="color: rgba(255,255,255,0.4); display: block; font-size: 0.52rem; font-family: monospace;">F1</span>
+                        <strong style="color: var(--color-lime);">96.8%</strong>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.02); padding: 0.35rem 0.2rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.04);">
+                        <span style="color: rgba(255,255,255,0.4); display: block; font-size: 0.52rem; font-family: monospace;">AUC</span>
+                        <strong style="color: var(--color-lime);">0.995</strong>
+                    </div>
+                </div>
+                
+                <div style="flex-grow: 1; position: relative; min-height: 120px;">
+                    <canvas id="performance-chart" style="width: 100%; height: 100%; display: block;"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- DATASET EXPLORER -->
+        <section class="bento-panel dataset-panel bio-glass-panel" style="grid-column: span 4;">
+            <div class="fluid-plasma"></div>
+            <div class="panel-inner">
+                <span class="status-tag">Dataset Metrics</span>
+                <h3 class="panel-subtitle" style="margin-top: 0.5rem; margin-bottom: 0.75rem;">Dataset Explorer</h3>
+                <div class="dataset-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; font-size: 0.75rem;">
+                    <div class="data-metric-box" style="background: rgba(255,255,255,0.02); padding: 0.45rem 0.6rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.04);">
+                        <span style="color: rgba(255,255,255,0.4); display: block; font-size: 0.58rem; font-family: monospace;">TOTAL TRANSACTIONS:</span>
+                        <strong id="ds-total" style="color: #fff;">--</strong>
+                    </div>
+                    <div class="data-metric-box" style="background: rgba(255,255,255,0.02); padding: 0.45rem 0.6rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.04);">
+                        <span style="color: rgba(255,255,255,0.4); display: block; font-size: 0.58rem; font-family: monospace;">FRAUD CASES:</span>
+                        <strong id="ds-fraud" style="color: var(--color-lime);">--</strong>
+                    </div>
+                    <div class="data-metric-box" style="background: rgba(255,255,255,0.02); padding: 0.45rem 0.6rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.04);">
+                        <span style="color: rgba(255,255,255,0.4); display: block; font-size: 0.58rem; font-family: monospace;">NON-FRAUD CASES:</span>
+                        <strong id="ds-clean" style="color: #fff;">--</strong>
+                    </div>
+                    <div class="data-metric-box" style="background: rgba(255,255,255,0.02); padding: 0.45rem 0.6rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.04);">
+                        <span style="color: rgba(255,255,255,0.4); display: block; font-size: 0.58rem; font-family: monospace;">NUMBER OF FEATURES:</span>
+                        <strong id="ds-features" style="color: #fff;">--</strong>
+                    </div>
+                    <div class="data-metric-box" style="grid-column: span 2; background: rgba(255,255,255,0.02); padding: 0.45rem 0.6rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.04);">
+                        <span style="color: rgba(255,255,255,0.4); display: block; font-size: 0.58rem; font-family: monospace;">TRAIN / VAL / TEST SPLIT:</span>
+                        <strong id="ds-split" style="color: #fff;">--</strong>
+                    </div>
+                </div>
+                <div style="margin-top: 0.75rem;">
+                    <span class="hud-label" style="font-size: 0.62rem; display: block; margin-bottom: 0.25rem;">CLASS IMBALANCE DISTRIBUTION</span>
+                    <div style="height: 10px; background: rgba(255,255,255,0.05); border-radius: 4px; overflow: hidden; display: flex;">
+                        <div id="ds-bar-clean" style="height: 100%; background: var(--color-cyan); width: 98%;"></div>
+                        <div id="ds-bar-fraud" style="height: 100%; background: #ff3366; width: 2%;"></div>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-size: 0.6rem; color: rgba(255,255,255,0.4); margin-top: 0.2rem; font-family: monospace;">
+                        <span>Clean: <span id="ds-clean-pct">98%</span></span>
+                        <span>Fraud: <span id="ds-fraud-pct">2%</span></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODEL COMPARISON -->
+        <section class="bento-panel comparison-panel bio-glass-panel" style="grid-column: span 12;">
+            <div class="fluid-plasma"></div>
+            <div class="panel-inner" style="display: flex; flex-direction: column; height: 100%;">
+                <span class="status-tag">Classifier Benchmarks</span>
+                <h3 class="panel-subtitle" style="margin-top: 0.5rem; margin-bottom: 0.75rem;">Model Comparison Matrix</h3>
+                <div style="overflow-x: auto; flex-grow: 1;">
+                    <table class="cyber-table" style="width: 100%; border-collapse: collapse; font-size: 0.75rem; text-align: left;">
+                        <thead>
+                            <tr style="border-bottom: 1px solid rgba(255,255,255,0.08); font-family: monospace; color: var(--color-cyan);">
+                                <th style="padding: 0.5rem;">MODEL</th>
+                                <th style="padding: 0.5rem;">ACCURACY</th>
+                                <th style="padding: 0.5rem;">PRECISION</th>
+                                <th style="padding: 0.5rem;">RECALL</th>
+                                <th style="padding: 0.5rem;">F1-SCORE</th>
+                                <th style="padding: 0.5rem;">ROC-AUC</th>
+                            </tr>
+                        </thead>
+                        <tbody id="comparison-table-body">
+                            <!-- Filled dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- USER TRANSACTION HISTORY -->
+        <section class="bento-panel user-history-panel bio-glass-panel" style="grid-column: span 6;">
+            <div class="fluid-plasma"></div>
+            <div class="panel-inner" style="display: flex; flex-direction: column; height: 100%; min-height: 380px;">
+                <span class="status-tag">Profile Transaction Logs</span>
+                <h3 class="panel-subtitle" style="margin-top: 0.5rem; margin-bottom: 0.75rem;">User Transaction History</h3>
+                
+                <div class="history-stats-row" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.35rem; font-size: 0.65rem; text-align: center; margin-bottom: 0.75rem;">
+                    <div style="background: rgba(255,255,255,0.02); padding: 0.45rem 0.2rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.04);">
+                        <span style="color: rgba(255,255,255,0.4); display: block; font-size: 0.52rem; font-family: monospace;">AVG SPEND</span>
+                        <strong id="hist-avg" style="color: #fff;">--</strong>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.02); padding: 0.45rem 0.2rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.04);">
+                        <span style="color: rgba(255,255,255,0.4); display: block; font-size: 0.52rem; font-family: monospace;">MAX SPEND</span>
+                        <strong id="hist-max" style="color: #fff;">--</strong>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.02); padding: 0.45rem 0.2rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.04);">
+                        <span style="color: rgba(255,255,255,0.4); display: block; font-size: 0.52rem; font-family: monospace;">MIN SPEND</span>
+                        <strong id="hist-min" style="color: #fff;">--</strong>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.02); padding: 0.45rem 0.2rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.04);">
+                        <span style="color: rgba(255,255,255,0.4); display: block; font-size: 0.52rem; font-family: monospace;">DEV %</span>
+                        <strong id="hist-dev" style="color: #fff;">--</strong>
+                    </div>
+                </div>
+                
+                <div style="overflow-y: auto; flex-grow: 1; max-height: 220px; border: 1px solid rgba(255,255,255,0.05); border-radius: 10px; background: rgba(0,0,0,0.2);">
+                    <table style="width: 100%; border-collapse: collapse; font-size: 0.68rem; text-align: left;">
+                        <thead>
+                            <tr style="border-bottom: 1px solid rgba(255,255,255,0.08); font-family: monospace; color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.01);">
+                                <th style="padding: 0.45rem;">TXID</th>
+                                <th style="padding: 0.45rem;">AMOUNT</th>
+                                <th style="padding: 0.45rem;">CITY</th>
+                                <th style="padding: 0.45rem;">DATE</th>
+                                <th style="padding: 0.45rem;">RISK</th>
+                            </tr>
+                        </thead>
+                        <tbody id="user-history-table-body">
+                            <tr>
+                                <td colspan="5" style="text-align: center; padding: 1rem; color: rgba(255,255,255,0.4);">Awaiting transaction analysis...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- PREDICTION VALIDATION -->
+        <section class="bento-panel validation-panel bio-glass-panel" style="grid-column: span 6;">
+            <div class="fluid-plasma"></div>
+            <div class="panel-inner" style="display: flex; flex-direction: column; height: 100%; min-height: 380px;">
+                <span class="status-tag">Test Ground Truth</span>
+                <h3 class="panel-subtitle" style="margin-top: 0.5rem; margin-bottom: 0.75rem;">Prediction Validation Feed</h3>
+                
+                <div style="display: flex; gap: 1rem; flex-grow: 1;">
+                    <!-- Confusion Matrix Visual -->
+                    <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; background: rgba(255,255,255,0.015); border: 1px solid rgba(255,255,255,0.04); border-radius: 12px; padding: 0.5rem;">
+                        <span class="hud-label" style="font-size: 0.58rem; margin-bottom: 0.35rem; display: block; font-family: monospace;">CONFUSION MATRIX</span>
+                        <div class="cm-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem; width: 130px; height: 130px;">
+                            <div class="cm-box" style="background: rgba(19, 212, 199, 0.1); border: 1px solid rgba(19, 212, 199, 0.3); display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 6px;">
+                                <small style="font-size: 0.45rem; color: rgba(255,255,255,0.5);">TN</small>
+                                <strong id="cm-tn" style="font-size: 0.82rem; color: var(--color-cyan);">--</strong>
+                            </div>
+                            <div class="cm-box" style="background: rgba(255, 51, 102, 0.05); border: 1px solid rgba(255, 51, 102, 0.2); display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 6px;">
+                                <small style="font-size: 0.45rem; color: rgba(255,255,255,0.5);">FP</small>
+                                <strong id="cm-fp" style="font-size: 0.82rem; color: #ff3366;">--</strong>
+                            </div>
+                            <div class="cm-box" style="background: rgba(247, 107, 28, 0.05); border: 1px solid rgba(247, 107, 28, 0.2); display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 6px;">
+                                <small style="font-size: 0.45rem; color: rgba(255,255,255,0.5);">FN</small>
+                                <strong id="cm-fn" style="font-size: 0.82rem; color: #f76b1c;">--</strong>
+                            </div>
+                            <div class="cm-box" style="background: rgba(188, 226, 17, 0.1); border: 1px solid rgba(188, 226, 17, 0.3); display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 6px;">
+                                <small style="font-size: 0.45rem; color: rgba(255,255,255,0.5);">TP</small>
+                                <strong id="cm-tp" style="font-size: 0.82rem; color: var(--color-lime);">--</strong>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Predictions Feed Table -->
+                    <div style="flex: 1.4; overflow-y: auto; max-height: 220px; border: 1px solid rgba(255,255,255,0.05); border-radius: 10px; background: rgba(0,0,0,0.2);">
+                        <table style="width: 100%; border-collapse: collapse; font-size: 0.65rem; text-align: left;">
+                            <thead>
+                                <tr style="border-bottom: 1px solid rgba(255,255,255,0.08); font-family: monospace; color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.01); position: sticky; top: 0;">
+                                    <th style="padding: 0.4rem;">TXID</th>
+                                    <th style="padding: 0.4rem;">ACT</th>
+                                    <th style="padding: 0.4rem;">PRED</th>
+                                    <th style="padding: 0.4rem;">VERDICT</th>
+                                </tr>
+                            </thead>
+                            <tbody id="val-feed-table-body">
+                                <!-- Filled dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODEL MONITORING -->
+        <section class="bento-panel monitoring-panel bio-glass-panel" style="grid-column: span 6;">
+            <div class="fluid-plasma"></div>
+            <div class="panel-inner" style="display: flex; flex-direction: column; height: 100%; min-height: 380px;">
+                <span class="status-tag">MLOps drift analyzer</span>
+                <h3 class="panel-subtitle" style="margin-top: 0.5rem; margin-bottom: 0.75rem;">Model Monitoring & Drift</h3>
+                
+                <div style="display: flex; gap: 0.75rem; flex-grow: 1;">
+                    <div style="flex: 1.3; position: relative;">
+                        <canvas id="roc-chart" style="width: 100%; height: 100%; display: block; max-height: 220px;"></canvas>
+                    </div>
+                    
+                    <div style="flex: 1; display: flex; flex-direction: column; justify-content: space-between; background: rgba(255,255,255,0.015); border: 1px solid rgba(255,255,255,0.04); padding: 0.65rem; border-radius: 12px; font-size: 0.7rem;">
+                        <div style="display: flex; flex-direction: column; gap: 0.4rem;">
+                            <span style="font-family: monospace; font-size: 0.58rem; color: rgba(255,255,255,0.4);">MODEL METRICS:</span>
+                            <div>Train Accuracy: <strong id="mon-train-acc" style="color: #fff;">--</strong></div>
+                            <div>Test Accuracy: <strong id="mon-test-acc" style="color: #fff;">--</strong></div>
+                            <div>Prediction Count: <strong id="mon-pred-count" style="color: #fff;">--</strong></div>
+                            <div>Avg Fraud Prob: <strong id="mon-avg-prob" style="color: #fff;">--</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FRAUD EVIDENCE -->
+        <section class="bento-panel fraud-evidence-panel bio-glass-panel" style="grid-column: span 6;">
+            <div class="fluid-plasma"></div>
+            <div class="panel-inner" style="display: flex; flex-direction: column; height: 100%; min-height: 380px;">
+                <span class="status-tag">Risk Attributions</span>
+                <h3 class="panel-subtitle" style="margin-top: 0.5rem; margin-bottom: 0.75rem;">Fraud Evidence Checklist</h3>
+                
+                <ul class="evidence-checklist" style="list-style: none; display: flex; flex-direction: column; gap: 0.65rem; font-size: 0.75rem;">
+                    <li id="ev-amount" style="display: flex; align-items: center; justify-content: space-between; background: rgba(255,255,255,0.02); padding: 0.55rem 0.75rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.04);">
+                        <span>Outlier Amount Deviation</span>
+                        <strong class="ev-badge" style="color: rgba(255,255,255,0.3); font-family: monospace;">CLEAN</strong>
+                    </li>
+                    <li id="ev-device" style="display: flex; align-items: center; justify-content: space-between; background: rgba(255,255,255,0.02); padding: 0.55rem 0.75rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.04);">
+                        <span>Device ID Mismatch</span>
+                        <strong class="ev-badge" style="color: rgba(255,255,255,0.3); font-family: monospace;">CLEAN</strong>
+                    </li>
+                    <li id="ev-shap" style="display: flex; align-items: center; justify-content: space-between; background: rgba(255,255,255,0.02); padding: 0.55rem 0.75rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.04);">
+                        <span>SHAP Feature Impact</span>
+                        <strong class="ev-badge" style="color: rgba(255,255,255,0.3); font-family: monospace;">CLEAN</strong>
+                    </li>
+                    <li id="ev-gnn" style="display: flex; align-items: center; justify-content: space-between; background: rgba(255,255,255,0.02); padding: 0.55rem 0.75rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.04);">
+                        <span>Merchant Graph Risk</span>
+                        <strong class="ev-badge" style="color: rgba(255,255,255,0.3); font-family: monospace;">CLEAN</strong>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- TRUST & VERIFICATION PANEL -->
+        <section class="bento-panel trust-panel bio-glass-panel" style="grid-column: span 6;">
+            <div class="fluid-plasma"></div>
+            <div class="panel-inner" style="display: flex; flex-direction: column; height: 100%; min-height: 380px; justify-content: space-between;">
+                <div>
+                    <span class="status-tag">Model Trust Verification</span>
+                    <h3 class="panel-subtitle" style="margin-top: 0.5rem; margin-bottom: 0.6rem;">Why should I trust this prediction?</h3>
+                </div>
+                
+                <div style="background: rgba(19, 212, 199, 0.03); border: 1px solid rgba(19, 212, 199, 0.15); border-radius: 12px; padding: 0.75rem; font-size: 0.72rem; line-height: 1.35; color: rgba(255,255,255,0.8); display: flex; flex-direction: column; gap: 0.4rem;">
+                    <div style="display: flex; justify-content: space-between;">
+                        <span style="color: rgba(255,255,255,0.5);">Model Used:</span>
+                        <strong id="trust-model-name" style="color: var(--color-cyan); font-family: monospace;">--</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span style="color: rgba(255,255,255,0.5);">Dataset Name:</span>
+                        <strong id="trust-dataset-name" style="color: #fff; font-family: monospace;">transactions.csv</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span style="color: rgba(255,255,255,0.5);">Test Accuracy:</span>
+                        <strong id="trust-test-acc" style="color: #fff; font-family: monospace;">--</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span style="color: rgba(255,255,255,0.5);">Model Probability:</span>
+                        <strong id="trust-model-prob" style="color: var(--color-lime); font-family: monospace;">--</strong>
+                    </div>
+                    <div style="border-top: 1px solid rgba(255,255,255,0.05); padding-top: 0.4rem; margin-top: 0.2rem;">
+                        <span style="color: rgba(255,255,255,0.5); display: block; margin-bottom: 0.25rem;">Top 5 SHAP Features:</span>
+                        <ul id="trust-shap-features" style="list-style: none; padding-left: 0.5rem; font-family: monospace; display: flex; flex-direction: column; gap: 0.2rem; color: rgba(255,255,255,0.85);">
+                            <li>--</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DEBUG FLOW -->
+        <section class="bento-panel debug-flow-panel bio-glass-panel" style="grid-column: span 6;">
+            <div class="fluid-plasma"></div>
+            <div class="panel-inner" style="display: flex; flex-direction: column; height: 100%; min-height: 380px;">
+                <span class="status-tag">Pipeline Execution Map</span>
+                <h3 class="panel-subtitle" style="margin-top: 0.5rem; margin-bottom: 0.8rem;">Debug Execution Flow</h3>
+                
+                <div class="debug-timeline" style="display: flex; flex-direction: column; gap: 0.65rem; font-size: 0.72rem; line-height: 1.3;">
+                    <div class="debug-step" style="display: flex; gap: 0.6rem; align-items: flex-start; opacity: 0.4;" id="db-step-1">
+                        <span style="background: rgba(255,255,255,0.1); width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.5rem; font-weight: bold; margin-top: 0.1rem; color: #fff;">1</span>
+                        <div>
+                            <strong style="color: #fff;">Raw Transaction Ingestion</strong>
+                            <p style="font-size: 0.62rem; color: rgba(255,255,255,0.5);">Schema validated, missing fields imputed.</p>
+                        </div>
+                    </div>
+                    <div class="debug-step" style="display: flex; gap: 0.6rem; align-items: flex-start; opacity: 0.4;" id="db-step-2">
+                        <span style="background: rgba(255,255,255,0.1); width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.5rem; font-weight: bold; margin-top: 0.1rem; color: #fff;">2</span>
+                        <div>
+                            <strong style="color: #fff;">Feature Scaling & Encoding</strong>
+                            <p style="font-size: 0.62rem; color: rgba(255,255,255,0.5);">Clamping outliers, fitting robust StandardScaler arrays.</p>
+                        </div>
+                    </div>
+                    <div class="debug-step" style="display: flex; gap: 0.6rem; align-items: flex-start; opacity: 0.4;" id="db-step-3">
+                        <span style="background: rgba(255,255,255,0.1); width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.5rem; font-weight: bold; margin-top: 0.1rem; color: #fff;">3</span>
+                        <div>
+                            <strong style="color: #fff;">Neural Classifier Model Probe</strong>
+                            <p style="font-size: 0.62rem; color: rgba(255,255,255,0.5);">Raw probability estimation: <span id="db-raw-prob">--</span></p>
+                        </div>
+                    </div>
+                    <div class="debug-step" style="display: flex; gap: 0.6rem; align-items: flex-start; opacity: 0.4;" id="db-step-4">
+                        <span style="background: rgba(255,255,255,0.1); width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.5rem; font-weight: bold; margin-top: 0.1rem; color: #fff;">4</span>
+                        <div>
+                            <strong style="color: #fff;">Platt Scale Calibration</strong>
+                            <p style="font-size: 0.62rem; color: rgba(255,255,255,0.5);">Calibrated probability fit: <span id="db-cal-prob">--</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- SVG Liquid Warp Displacement Filter Defs -->
+    <svg style="position: absolute; width: 0; height: 0;" width="0" height="0">
+      <defs>
+        <filter id="liquid-warp">
+          <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="15" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        <filter id="magnetic-distortion">
+          <feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="1" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+    </svg>
+
+    <!-- Floating Microscopic Liquid Droplets -->
+    <div class="liquid-droplets-container" id="droplets-container"></div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
